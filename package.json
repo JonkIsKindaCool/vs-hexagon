@@ -1,0 +1,45 @@
+{
+	"name": "hexagon-vscode",
+	"displayName": "Hexagon",
+	"version": "1.0.0",
+	"publisher": "hexagon",
+	"engines": {
+		"vscode": "^1.60.0"
+	},
+	"categories": [
+		"Programming Languages"
+	],
+	"activationEvents": [
+		"workspaceContains:**/hexagon.json",
+		"onLanguage:haxe"
+	],
+	"main": "./bin/extension.js",
+	"extensionDependencies": [
+		"nadako.vshaxe"
+	],
+	"contributes": {
+		"commands": [
+			{
+				"command": "hexagon.selectTarget",
+				"title": "Hexagon: Select Target"
+			},
+			{
+				"command": "hexagon.buildProject",
+				"title": "Hexagon: Build Project"
+			},
+			{
+				"command": "hexagon.testProject",
+				"title": "Hexagon: Test Project"
+			}
+		],
+		"configuration": {
+			"title": "Hexagon",
+			"properties": {
+				"hexagon.selectedTarget": {
+					"type": "string",
+					"default": "interp"
+				}
+			}
+		}
+	}
+}
